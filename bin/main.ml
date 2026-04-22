@@ -39,17 +39,14 @@ let print_usage_error_and_exit msg =
   prerr_endline usage_message;
   exit 1
 
-let on_step machine =
+let on_step machine transition =
   let spec = Machine.spec machine in
   let tape = Machine.tape machine in
   let state = Machine.state machine in
-  let tape_str = Tape.to_string ~min_width:20 ~blank:spec.blank tape in
   let read = Tape.read tape in
-  match Spec.find_transition ~state ~read spec with
-  | Some tr ->
-      Printf.printf "%s %s\n" tape_str
-        (Spec.show_transition ~from_state:state ~read tr)
-  | None -> Printf.printf "%s (%s, %c) -> BLOCKED\n" tape_str state read
+  let tape_str = Tape.to_string ~min_width:20 ~blank:spec.blank tape in
+  Printf.printf "%s %s\n" tape_str
+    (Spec.show_transition ~from_state:state ~read transition)
 
 let run_machine spec_filename input =
   match Parser.load_spec spec_filename with

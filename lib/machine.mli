@@ -6,4 +6,4 @@ val tape : t -> Tape.t
 val state : t -> Spec.state
 val spec : t -> Spec.t
 val show : t -> string
-val run : ?on_step:(t -> unit) -> t -> final_result
+val run : ?on_step:(t -> Spec.transition -> unit) -> t -> final_result

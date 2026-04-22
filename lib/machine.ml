@@ -1,6 +1,5 @@
 type t = { spec : Spec.t; tape : Tape.t; state : Spec.state }
 type final_result = Halted of t | Blocked of t
-type step_result = Running of t | Stop of final_result
 
 let ( let* ) = Result.bind
 
@@ -16,28 +15,25 @@ let show { spec; tape; state } =
   let tape_str = Tape.to_string ~min_width:20 ~blank:spec.blank tape in
   Printf.sprintf "%s state=%s" tape_str state
 
-let step ({ spec; tape; state } as machine) =
-  if Spec.is_final state spec then Stop (Halted machine)
-  else
-    let read = Tape.read tape in
-    match Spec.find_transition ~state ~read spec with
-    | None -> Stop (Blocked machine)
-    | Some { action; to_state; write } ->
-        let tape_after_write = Tape.write write tape in
-        let tape_after_action =
-          match action with
-          | Spec.Left -> Tape.move_left ~blank:spec.blank tape_after_write
-          | Spec.Right -> Tape.move_right ~blank:spec.blank tape_after_write
-        in
-        let updated =
-          { machine with tape = tape_after_action; state = to_state }
-        in
-        if Spec.is_final to_state spec then Stop (Halted updated)
-        else Running updated
+let apply_transition ({ spec; tape; _ } as m)
+    Spec.{ action; to_state; write } =
+  let tape = Tape.write write tape in
+  let tape =
+    match action with
+    | Spec.Left -> Tape.move_left ~blank:spec.blank tape
+    | Spec.Right -> Tape.move_right ~blank:spec.blank tape
+  in
+  { m with tape; state = to_state }
 
-let run ?(on_step = fun _ -> ()) machine =
-  let rec loop m =
-    on_step m;
-    match step m with Running m' -> loop m' | Stop final -> final
+let run ?(on_step = fun _ _ -> ()) machine =
+  let rec loop ({ spec; tape; state } as m) =
+    if Spec.is_final state spec then Halted m
+    else
+      let read = Tape.read tape in
+      match Spec.find_transition ~state ~read spec with
+      | None -> Blocked m
+      | Some transition ->
+          on_step m transition;
+          loop (apply_transition m transition)
   in
   loop machine

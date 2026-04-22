@@ -60,7 +60,7 @@ let test_run_on_step_count () =
   let spec = make_spec transitions in
   let m = make_machine ~input:"111" spec in
   let count = ref 0 in
-  let _ = Machine.run ~on_step:(fun _ -> incr count) m in
+  let _ = Machine.run ~on_step:(fun _ _ -> incr count) m in
   Alcotest.(check int) "on_step called 4 times" 4 !count
 
 let test_run_on_step_states_in_order () =
@@ -76,7 +76,7 @@ let test_run_on_step_states_in_order () =
   let m = make_machine ~input:"0" spec in
   let states = ref [] in
   let _ =
-    Machine.run m ~on_step:(fun m -> states := Machine.state m :: !states)
+    Machine.run m ~on_step:(fun m _ -> states := Machine.state m :: !states)
   in
   Alcotest.(check (list string)) "visited states" [ "q1"; "q0" ] !states
 
