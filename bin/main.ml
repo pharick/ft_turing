@@ -61,17 +61,16 @@ let run_machine spec_filename input =
           exit 1
       | Ok machine -> (
           match Machine.run machine ~on_step with
-          | Machine.Halted m ->
-              Printf.printf "HALTED: %s\n" (Machine.show m)
-          | Machine.Blocked m ->
-              Printf.printf "BLOCKED: %s\n" (Machine.show m)))
+          | Machine.Halted m -> Printf.printf "HALTED: %s\n" (Machine.show m)
+          | Machine.Blocked m -> Printf.printf "BLOCKED: %s\n" (Machine.show m))
+      )
 
 let () =
   let args = { spec_filename = None; input = None } in
   let anon_fun arg =
-    match args with
-    | { spec_filename = None; _ } -> args.spec_filename <- Some arg
-    | { input = None; _ } -> args.input <- Some arg
+    match (args.spec_filename, args.input) with
+    | None, _ -> args.spec_filename <- Some arg
+    | _, None -> args.input <- Some arg
     | _ -> print_usage_error_and_exit "Too many arguments"
   in
   Arg.parse speclist anon_fun usage_message;
