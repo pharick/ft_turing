@@ -10,7 +10,8 @@ let make_spec ?(name = "test") ?(alphabet = [ '0'; '1'; '.' ])
       (fun acc ((st, rd), tr) -> Spec.TransitionMap.add (st, rd) tr acc)
       Spec.TransitionMap.empty transitions
   in
-  Spec.{ name; alphabet; blank; states; initial; finals; transitions = trans_map }
+  Spec.
+    { name; alphabet; blank; states; initial; finals; transitions = trans_map }
 
 let make_machine ?(input = "0") spec =
   match Machine.make ~spec ~input with
@@ -20,10 +21,8 @@ let make_machine ?(input = "0") spec =
 let test_run_halts () =
   let transitions =
     [
-      ( ("q0", '1'),
-        Spec.{ to_state = "q0"; write = '1'; action = Spec.Right } );
-      ( ("q0", '.'),
-        Spec.{ to_state = "HALT"; write = '1'; action = Spec.Right } );
+      (("q0", '1'), Spec.{ to_state = "q0"; write = '1'; action = Spec.Right });
+      (("q0", '.'), Spec.{ to_state = "HALT"; write = '1'; action = Spec.Right });
     ]
   in
   let spec = make_spec transitions in
@@ -45,16 +44,15 @@ let test_run_initial_is_final () =
   let spec = make_spec ~initial:"HALT" [] in
   let m = make_machine ~input:"0" spec in
   match Machine.run m with
-  | Halted m' -> Alcotest.(check string) "state is HALT" "HALT" (Machine.state m')
+  | Halted m' ->
+      Alcotest.(check string) "state is HALT" "HALT" (Machine.state m')
   | Blocked _ -> Alcotest.fail "expected Halted"
 
 let test_run_on_step_count () =
   let transitions =
     [
-      ( ("q0", '1'),
-        Spec.{ to_state = "q0"; write = '1'; action = Spec.Right } );
-      ( ("q0", '.'),
-        Spec.{ to_state = "HALT"; write = '1'; action = Spec.Right } );
+      (("q0", '1'), Spec.{ to_state = "q0"; write = '1'; action = Spec.Right });
+      (("q0", '.'), Spec.{ to_state = "HALT"; write = '1'; action = Spec.Right });
     ]
   in
   let spec = make_spec transitions in
@@ -66,10 +64,8 @@ let test_run_on_step_count () =
 let test_run_on_step_states_in_order () =
   let transitions =
     [
-      ( ("q0", '0'),
-        Spec.{ to_state = "q1"; write = '0'; action = Spec.Right } );
-      ( ("q1", '.'),
-        Spec.{ to_state = "HALT"; write = '.'; action = Spec.Right } );
+      (("q0", '0'), Spec.{ to_state = "q1"; write = '0'; action = Spec.Right });
+      (("q1", '.'), Spec.{ to_state = "HALT"; write = '.'; action = Spec.Right });
     ]
   in
   let spec = make_spec transitions in
@@ -83,13 +79,10 @@ let test_run_on_step_states_in_order () =
 let test_run_writes_correct_char () =
   let transitions =
     [
-      ( ("q0", '0'),
-        Spec.{ to_state = "HALT"; write = 'X'; action = Spec.Right } );
+      (("q0", '0'), Spec.{ to_state = "HALT"; write = 'X'; action = Spec.Right });
     ]
   in
-  let spec =
-    make_spec ~alphabet:[ '0'; '1'; '.'; 'X' ] transitions
-  in
+  let spec = make_spec ~alphabet:[ '0'; '1'; '.'; 'X' ] transitions in
   let m = make_machine ~input:"0" spec in
   match Machine.run m with
   | Halted m' ->
@@ -101,8 +94,7 @@ let test_run_writes_correct_char () =
 let test_run_move_left () =
   let transitions =
     [
-      ( ("q0", '1'),
-        Spec.{ to_state = "HALT"; write = '0'; action = Spec.Left } );
+      (("q0", '1'), Spec.{ to_state = "HALT"; write = '0'; action = Spec.Left });
     ]
   in
   let spec = make_spec transitions in
@@ -117,14 +109,14 @@ let test_run_move_left () =
 let test_run_transition_to_final_halts () =
   let transitions =
     [
-      ( ("q0", '0'),
-        Spec.{ to_state = "HALT"; write = '1'; action = Spec.Right } );
+      (("q0", '0'), Spec.{ to_state = "HALT"; write = '1'; action = Spec.Right });
     ]
   in
   let spec = make_spec transitions in
   let m = make_machine ~input:"0" spec in
   match Machine.run m with
-  | Halted m' -> Alcotest.(check string) "reached HALT" "HALT" (Machine.state m')
+  | Halted m' ->
+      Alcotest.(check string) "reached HALT" "HALT" (Machine.state m')
   | Blocked _ -> Alcotest.fail "expected Halted"
 
 let suite =
@@ -138,8 +130,7 @@ let suite =
         test_run_on_step_states_in_order;
       Alcotest.test_case "run writes correct char" `Quick
         test_run_writes_correct_char;
-      Alcotest.test_case "run move_left extends tape" `Quick
-        test_run_move_left;
+      Alcotest.test_case "run move_left extends tape" `Quick test_run_move_left;
       Alcotest.test_case "run transition to final halts" `Quick
         test_run_transition_to_final_halts;
     ] )

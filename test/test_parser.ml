@@ -26,11 +26,12 @@ let result_testable ok_testable =
 
 let is_ok = function Ok _ -> true | Error _ -> false
 let is_error = function Ok _ -> false | Error _ -> true
-let get_ok = function Ok v -> v | Error e -> failwith ("unexpected error: " ^ e)
 
-let get_error = function
-  | Ok _ -> failwith "expected error"
-  | Error e -> e
+let get_ok = function
+  | Ok v -> v
+  | Error e -> failwith ("unexpected error: " ^ e)
+
+let get_error = function Ok _ -> failwith "expected error" | Error e -> e
 
 let valid_json =
   {|{
@@ -70,8 +71,7 @@ let test_parse_valid_machine () =
   let m = get_ok result in
   Alcotest.(check string) "name" "unary_sub" m.Spec.name;
   Alcotest.(check string) "initial" "scanright" m.Spec.initial;
-  Alcotest.(check (list char))
-    "alphabet" [ '1'; '.'; '-'; '=' ] m.Spec.alphabet;
+  Alcotest.(check (list char)) "alphabet" [ '1'; '.'; '-'; '=' ] m.Spec.alphabet;
   Alcotest.(check char) "blank" '.' m.Spec.blank;
   Alcotest.(check (list string))
     "states"
@@ -107,7 +107,8 @@ let test_parse_minimal_machine () =
   let m = get_ok result in
   Alcotest.(check string) "name" "min" m.Spec.name;
   Alcotest.(check (list char)) "alphabet" [ 'a' ] m.Spec.alphabet;
-  Alcotest.(check int) "no transitions" 0
+  Alcotest.(check int)
+    "no transitions" 0
     (Spec.TransitionMap.cardinal m.Spec.transitions)
 
 (* ---- JSON parse errors ---- *)
@@ -138,7 +139,8 @@ let test_missing_name () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions name" true
+  Alcotest.(check bool)
+    "mentions name" true
     (contains_substring ~sub:"name" err)
 
 let test_missing_alphabet () =
@@ -155,7 +157,8 @@ let test_missing_alphabet () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions alphabet" true
+  Alcotest.(check bool)
+    "mentions alphabet" true
     (contains_substring ~sub:"alphabet" err)
 
 let test_missing_transitions () =
@@ -172,7 +175,8 @@ let test_missing_transitions () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions transitions" true
+  Alcotest.(check bool)
+    "mentions transitions" true
     (contains_substring ~sub:"transitions" err)
 
 (* ---- wrong types ---- *)
@@ -243,7 +247,8 @@ let test_alphabet_multi_char () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions single character" true
+  Alcotest.(check bool)
+    "mentions single character" true
     (contains_substring ~sub:"single character" err)
 
 let test_alphabet_duplicates () =
@@ -261,7 +266,8 @@ let test_alphabet_duplicates () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions duplicate" true
+  Alcotest.(check bool)
+    "mentions duplicate" true
     (contains_substring ~sub:"duplicate" err)
 
 let test_blank_not_in_alphabet () =
@@ -279,7 +285,8 @@ let test_blank_not_in_alphabet () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions blank" true
+  Alcotest.(check bool)
+    "mentions blank" true
     (contains_substring ~sub:"blank" err)
 
 let test_blank_multi_char () =
@@ -312,7 +319,8 @@ let test_empty_states () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions empty" true
+  Alcotest.(check bool)
+    "mentions empty" true
     (contains_substring ~sub:"empty" err)
 
 let test_duplicate_states () =
@@ -330,7 +338,8 @@ let test_duplicate_states () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions duplicates" true
+  Alcotest.(check bool)
+    "mentions duplicates" true
     (contains_substring ~sub:"duplicate" err)
 
 let test_initial_not_in_states () =
@@ -439,7 +448,8 @@ let test_transition_invalid_action () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions invalid action" true
+  Alcotest.(check bool)
+    "mentions invalid action" true
     (contains_substring ~sub:"invalid action" err)
 
 let test_transition_state_not_in_states () =
@@ -481,7 +491,8 @@ let test_duplicate_transition () =
   let result = Parser.parse_spec json in
   Alcotest.(check bool) "is error" true (is_error result);
   let err = get_error result in
-  Alcotest.(check bool) "mentions duplicate transition" true
+  Alcotest.(check bool)
+    "mentions duplicate transition" true
     (contains_substring ~sub:"duplicate transition" err)
 
 (* ---- action case insensitivity ---- *)
@@ -506,7 +517,8 @@ let test_action_case_insensitive () =
   Alcotest.(check bool) "parses with lowercase action" true (is_ok result);
   let m = get_ok result in
   let tr = Spec.find_transition ~state:"s0" ~read:'a' m in
-  Alcotest.(check bool) "action is Left" true
+  Alcotest.(check bool)
+    "action is Left" true
     ((Option.get tr).Spec.action = Spec.Left)
 
 (* ---- transition field errors ---- *)

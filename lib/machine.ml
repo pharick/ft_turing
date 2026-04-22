@@ -15,8 +15,7 @@ let show { spec; tape; state } =
   let tape_str = Tape.to_string ~min_width:20 ~blank:spec.blank tape in
   Printf.sprintf "%s state=%s" tape_str state
 
-let apply_transition ({ spec; tape; _ } as m)
-    Spec.{ action; to_state; write } =
+let apply_transition ({ spec; tape; _ } as m) Spec.{ action; to_state; write } =
   let tape = Tape.write write tape in
   let tape =
     match action with
