@@ -20,7 +20,7 @@ module Raw = struct
     action : string;
   }
 
-  type machine = {
+  type spec = {
     name : string;
     alphabet : string list;
     blank : string;
@@ -83,7 +83,7 @@ module Parser = struct
           | _ -> Error "expected list of transitions"))
       assoc
 
-  let parse_machine v =
+  let parse_spec v =
     let* assoc = as_assoc v in
     let* name = string_field "name" assoc in
     let* alphabet = string_list_field "alphabet" assoc in
@@ -106,8 +106,8 @@ module Validator = struct
 
   let parse_action s =
     match String.lowercase_ascii s with
-    | "left" -> Ok Machine.Left
-    | "right" -> Ok Machine.Right
+    | "left" -> Ok Spec.Left
+    | "right" -> Ok Spec.Right
     | _ -> Error (Printf.sprintf "invalid action: %S" s)
 
   let ensure_in ~show valid_values v =
@@ -154,7 +154,7 @@ module Validator = struct
       with_error_context "to_state" (validate_state raw.to_state states)
     in
     let* action = with_error_context "action" (parse_action raw.action) in
-    Ok (read, Machine.{ to_state; write; action })
+    Ok (read, Spec.{ to_state; write; action })
 
   let convert_transitions ~states ~alphabet raw_transitions =
     let* pairs_nested =
@@ -175,14 +175,14 @@ module Validator = struct
     List.fold_left
       (fun acc_res (key, tr) ->
         let* acc = acc_res in
-        if Machine.TransitionMap.mem key acc then
+        if Spec.TransitionMap.mem key acc then
           let st, c = key in
           Error
             (Printf.sprintf "duplicate transition for state %S, read %C" st c)
-        else Ok (Machine.TransitionMap.add key tr acc))
-      (Ok Machine.TransitionMap.empty) all_pairs
+        else Ok (Spec.TransitionMap.add key tr acc))
+      (Ok Spec.TransitionMap.empty) all_pairs
 
-  let validate_machine raw =
+  let validate_spec raw =
     let* alphabet = validate_alphabet raw.Raw.alphabet in
     let* blank = validate_blank raw.Raw.blank alphabet in
     let states = raw.Raw.states in
@@ -198,7 +198,7 @@ module Validator = struct
       convert_transitions ~states ~alphabet raw.Raw.transitions
     in
     Ok
-      Machine.
+      Spec.
         {
           name = raw.Raw.name;
           alphabet;
@@ -210,17 +210,17 @@ module Validator = struct
         }
 end
 
-let parse_machine s =
+let parse_spec s =
   match Yojson.Safe.from_string s with
   | exception Yojson.Json_error e -> Error ("JSON parse error: " ^ e)
   | json ->
-      let* raw = Parser.parse_machine json in
-      Validator.validate_machine raw
+      let* raw = Parser.parse_spec json in
+      Validator.validate_spec raw
 
-let load_machine filename =
+let load_spec filename =
   match Yojson.Safe.from_file filename with
   | exception Yojson.Json_error e -> Error ("JSON parse error: " ^ e)
   | exception Sys_error e -> Error ("cannot read file: " ^ e)
   | json ->
-      let* raw = Parser.parse_machine json in
-      Validator.validate_machine raw
+      let* raw = Parser.parse_spec json in
+      Validator.validate_spec raw
