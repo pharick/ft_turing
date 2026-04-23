@@ -4,6 +4,7 @@ type final_result = Halted of t | Blocked of t
 let ( let* ) = Result.bind
 
 let make ~spec ~input =
+  let* input = Spec.check_input spec input in
   let* tape = Tape.make input in
   Ok { spec; tape; state = spec.initial }
 

@@ -19,3 +19,5 @@ val is_final : state -> t -> bool
 val find_transition : state:state -> read:char -> t -> transition option
 val show_transition : from_state:state -> read:char -> transition -> string
 val show : t -> string
+val make_from_raw : Parser.Raw.spec -> (t, string) result
+val check_input : t -> string -> (string, string) result

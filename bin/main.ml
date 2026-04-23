@@ -49,11 +49,18 @@ let on_step machine transition =
     (Spec.show_transition ~from_state:state ~read transition)
 
 let run_machine spec_filename input =
-  match Parser.load_spec spec_filename with
+  let result =
+    let ( let* ) = Result.bind in
+    let* raw = Parser.load_spec spec_filename in
+    let* spec = Spec.make_from_raw raw in
+    let* input = Spec.check_input spec input in
+    Ok (spec, input)
+  in
+  match result with
   | Error e ->
       prerr_endline ("load failed: " ^ e);
       exit 1
-  | Ok spec -> (
+  | Ok (spec, input) -> (
       print_endline (Spec.show spec);
       match Machine.make ~spec ~input with
       | Error e ->
