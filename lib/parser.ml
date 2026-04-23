@@ -34,15 +34,8 @@ let result_list_map f lst =
 let as_string (v : Yojson.Safe.t) =
   match v with `String s -> Ok s | _ -> Error "expected string"
 
-let as_string_list (v : Yojson.Safe.t) =
-  match v with
-  | `List lst ->
-      let rec aux acc = function
-        | [] -> Ok (List.rev acc)
-        | `String s :: xs -> aux (s :: acc) xs
-        | _ -> Error "expected list of strings"
-      in
-      aux [] lst
+let as_string_list = function
+  | `List lst -> result_list_map as_string lst
   | _ -> Error "expected list"
 
 let as_assoc (v : Yojson.Safe.t) =

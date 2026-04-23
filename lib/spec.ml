@@ -165,11 +165,15 @@ module Validator = struct
   let check_input spec input =
     let check_char c =
       if c = spec.blank then
-        Error (Printf.sprintf "input cannot contain the blank character %C" c)
-      else Result.map ignore (ensure_char_in spec.alphabet c)
+        Some (Printf.sprintf "input cannot contain the blank character %C" c)
+      else
+        match ensure_char_in spec.alphabet c with
+        | Ok _ -> None
+        | Error e -> Some e
     in
-    input |> String.to_seq |> List.of_seq |> result_list_map check_char
-    |> Result.map (fun _ -> input)
+    match String.to_seq input |> Seq.find_map check_char with
+    | None -> Ok input
+    | Some e -> Error e
 end
 
 let make_from_raw = Validator.make_from_raw

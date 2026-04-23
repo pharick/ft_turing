@@ -5,11 +5,7 @@ let blank = '.'
 let make_spec ?(name = "test") ?(alphabet = [ '0'; '1'; '.' ])
     ?(states = [ "q0"; "q1"; "HALT" ]) ?(initial = "q0") ?(finals = [ "HALT" ])
     transitions =
-  let trans_map =
-    List.fold_left
-      (fun acc ((st, rd), tr) -> Spec.TransitionMap.add (st, rd) tr acc)
-      Spec.TransitionMap.empty transitions
-  in
+  let trans_map = transitions |> List.to_seq |> Spec.TransitionMap.of_seq in
   Spec.
     { name; alphabet; blank; states; initial; finals; transitions = trans_map }
 

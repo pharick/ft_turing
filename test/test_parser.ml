@@ -10,12 +10,8 @@ let contains_substring ~sub s =
   let len_s = String.length s in
   if len_sub > len_s then false
   else
-    let rec aux i =
-      if i > len_s - len_sub then false
-      else if String.sub s i len_sub = sub then true
-      else aux (i + 1)
-    in
-    aux 0
+    Seq.init (len_s - len_sub + 1) Fun.id
+    |> Seq.exists (fun i -> String.sub s i len_sub = sub)
 
 let result_testable ok_testable =
   Alcotest.testable
