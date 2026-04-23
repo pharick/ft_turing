@@ -5,7 +5,7 @@ let ( let* ) = Result.bind
 
 let make ~spec ~input =
   let* input = Spec.check_input spec input in
-  Ok { spec; tape = Tape.make input; state = spec.initial }
+  Ok { spec; tape = Tape.make ~blank:spec.blank input; state = spec.initial }
 
 let tape { tape; _ } = tape
 let state { state; _ } = state

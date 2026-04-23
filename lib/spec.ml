@@ -163,19 +163,17 @@ module Validator = struct
       { name = raw.name; alphabet; blank; states; initial; finals; transitions }
 
   let check_input spec input =
-    if input = "" then Error "input cannot be empty"
-    else
-      let check_char c =
-        if c = spec.blank then
-          Some (Printf.sprintf "input cannot contain the blank character %C" c)
-        else
-          match ensure_char_in spec.alphabet c with
-          | Ok _ -> None
-          | Error e -> Some e
-      in
-      match String.to_seq input |> Seq.find_map check_char with
-      | None -> Ok input
-      | Some e -> Error e
+    let check_char c =
+      if c = spec.blank then
+        Some (Printf.sprintf "input cannot contain the blank character %C" c)
+      else
+        match ensure_char_in spec.alphabet c with
+        | Ok _ -> None
+        | Error e -> Some e
+    in
+    match String.to_seq input |> Seq.find_map check_char with
+    | None -> Ok input
+    | Some e -> Error e
 end
 
 let make_from_raw = Validator.make_from_raw

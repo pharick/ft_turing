@@ -1,6 +1,6 @@
 open Ft_turing
 
-let make_tape = Tape.make
+let make_tape = Tape.make ~blank:'.'
 
 let test_make_put_first_char_to_head () =
   let tape = make_tape "abc" in
@@ -10,10 +10,9 @@ let test_make_single_char () =
   let tape = make_tape "x" in
   Alcotest.(check char) "head is 'x'" 'x' (Tape.read tape)
 
-let test_make_empty_string_raises () =
-  Alcotest.check_raises "empty input raises Invalid_argument"
-    (Invalid_argument "Tape.make: input must not be empty")
-    (fun () -> ignore (Tape.make ""))
+let test_make_empty_string_has_blank_head () =
+  let tape = Tape.make ~blank:'.' "" in
+  Alcotest.(check char) "empty input gives blank head" '.' (Tape.read tape)
 
 let test_write_changes_head () =
   let tape = make_tape "abc" in
@@ -143,8 +142,8 @@ let suite =
       Alcotest.test_case "make puts first char on head" `Quick
         test_make_put_first_char_to_head;
       Alcotest.test_case "make with single char" `Quick test_make_single_char;
-      Alcotest.test_case "make with empty string raises" `Quick
-        test_make_empty_string_raises;
+      Alcotest.test_case "make with empty string has blank head" `Quick
+        test_make_empty_string_has_blank_head;
       Alcotest.test_case "write changes head" `Quick test_write_changes_head;
       Alcotest.test_case "write does not affect neighbors" `Quick
         test_write_does_not_affect_neighbors;
