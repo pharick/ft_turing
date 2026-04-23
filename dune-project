@@ -7,9 +7,7 @@
 (source
  (github username/reponame))
 
-(authors "Author Name <author@example.com>")
-
-(maintainers "Maintainer Name <maintainer@example.com>")
+(authors "Artem Forkunov <artemgorkunov@gmail.com>")
 
 (license MIT)
 
@@ -17,8 +15,8 @@
 
 (package
  (name ft_turing)
- (synopsis "A short synopsis")
- (description "A longer description")
+ (synopsis "A turning machine simulator")
+ (description "A turning machine simulator written in OCaml. It allows you to define your own turning machines and run them to see how they work.")
  (depends
   (alcotest :with-test)
   (ocaml-lsp-server :with-dev-setup)
@@ -26,8 +24,6 @@
   (odoc :with-doc)
   (utop :with-dev-setup)
   ocaml
-  yojson)
- (tags
-  ("add topics" "to describe" your project)))
+  yojson))
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html

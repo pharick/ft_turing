@@ -52,18 +52,6 @@ let show { name; alphabet; blank; states; initial; finals; transitions } =
 module Validator = struct
   let ( let* ) = Result.bind
 
-  let with_error_context prefix res =
-    Result.map_error (fun e -> Printf.sprintf "%s: %s" prefix e) res
-
-  let result_list_map f lst =
-    let rec aux acc = function
-      | [] -> Ok (List.rev acc)
-      | x :: xs ->
-          let* y = f x in
-          aux (y :: acc) xs
-    in
-    aux [] lst
-
   let string_to_char s =
     if String.length s = 1 then Ok s.[0]
     else Error (Printf.sprintf "expected single character, got %S" s)
@@ -88,47 +76,59 @@ module Validator = struct
 
   let validate_alphabet alphabet =
     let* chars =
-      with_error_context "alphabet" (result_list_map string_to_char alphabet)
+      Result_ext.with_error_context "alphabet"
+        (Result_ext.list_map string_to_char alphabet)
     in
     if List.length chars = List.length (List.sort_uniq compare chars) then
       Ok chars
     else Error "alphabet contains duplicate characters"
 
   let validate_blank blank alphabet =
-    let* char = with_error_context "blank" (string_to_char blank) in
+    let* char = Result_ext.with_error_context "blank" (string_to_char blank) in
     if List.mem char alphabet then Ok char
     else Error "blank character must be in the alphabet"
 
   let validate_state state states = ensure_string_in states state
 
   let validate_finals finals states =
-    result_list_map
+    Result_ext.list_map
       (fun final ->
-        with_error_context
+        Result_ext.with_error_context
           (Printf.sprintf "final state %S" final)
           (validate_state final states))
       finals
 
   let convert_transition ~states ~alphabet (raw : Parser.Raw.transition) =
-    let* read = with_error_context "read" (string_to_char raw.read) in
-    let* read = with_error_context "read" (ensure_char_in alphabet read) in
-    let* write = with_error_context "write" (string_to_char raw.write) in
-    let* write = with_error_context "write" (ensure_char_in alphabet write) in
-    let* to_state =
-      with_error_context "to_state" (validate_state raw.to_state states)
+    let* read =
+      Result_ext.with_error_context "read" (string_to_char raw.read)
     in
-    let* action = with_error_context "action" (parse_action raw.action) in
+    let* read =
+      Result_ext.with_error_context "read" (ensure_char_in alphabet read)
+    in
+    let* write =
+      Result_ext.with_error_context "write" (string_to_char raw.write)
+    in
+    let* write =
+      Result_ext.with_error_context "write" (ensure_char_in alphabet write)
+    in
+    let* to_state =
+      Result_ext.with_error_context "to_state"
+        (validate_state raw.to_state states)
+    in
+    let* action =
+      Result_ext.with_error_context "action" (parse_action raw.action)
+    in
     Ok (read, { to_state; write; action })
 
   let convert_transitions ~states ~alphabet raw_transitions =
     let* pairs_nested =
-      result_list_map
+      Result_ext.list_map
         (fun (state, transitions) ->
-          with_error_context
+          Result_ext.with_error_context
             (Printf.sprintf "transitions for state %S" state)
             (let* state = validate_state state states in
              let* converted =
-               result_list_map
+               Result_ext.list_map
                  (convert_transition ~states ~alphabet)
                  transitions
              in

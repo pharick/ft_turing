@@ -19,23 +19,11 @@ end
 
 let ( let* ) = Result.bind
 
-let with_error_context prefix res =
-  Result.map_error (fun e -> Printf.sprintf "%s: %s" prefix e) res
-
-let result_list_map f lst =
-  let rec aux acc = function
-    | [] -> Ok (List.rev acc)
-    | x :: xs ->
-        let* y = f x in
-        aux (y :: acc) xs
-  in
-  aux [] lst
-
 let as_string (v : Yojson.Safe.t) =
   match v with `String s -> Ok s | _ -> Error "expected string"
 
 let as_string_list = function
-  | `List lst -> result_list_map as_string lst
+  | `List lst -> Result_ext.list_map as_string lst
   | _ -> Error "expected list"
 
 let as_assoc (v : Yojson.Safe.t) =
@@ -48,11 +36,11 @@ let field name assoc =
 
 let string_field name assoc =
   let* v = field name assoc in
-  with_error_context (Printf.sprintf "field %S" name) (as_string v)
+  Result_ext.with_error_context (Printf.sprintf "field %S" name) (as_string v)
 
 let string_list_field name assoc =
   let* v = field name assoc in
-  with_error_context (Printf.sprintf "field %S" name) (as_string_list v)
+  Result_ext.with_error_context (Printf.sprintf "field %S" name) (as_string_list v)
 
 let parse_transition v =
   let* assoc = as_assoc v in
@@ -64,13 +52,13 @@ let parse_transition v =
 
 let parse_transitions v =
   let* assoc = as_assoc v in
-  result_list_map
+  Result_ext.list_map
     (fun (state, value) ->
-      with_error_context
+      Result_ext.with_error_context
         (Printf.sprintf "transitions for state %S" state)
         (match value with
         | `List transitions ->
-            let* parsed = result_list_map parse_transition transitions in
+            let* parsed = Result_ext.list_map parse_transition transitions in
             Ok (state, parsed)
         | _ -> Error "expected list of transitions"))
     assoc
@@ -85,7 +73,7 @@ let parse_raw_spec v =
   let* finals = string_list_field "finals" assoc in
   let* transitions_v = field "transitions" assoc in
   let* transitions =
-    with_error_context "field \"transitions\"" (parse_transitions transitions_v)
+    Result_ext.with_error_context "field \"transitions\"" (parse_transitions transitions_v)
   in
   Ok Raw.{ name; alphabet; blank; states; initial; finals; transitions }
 
