@@ -2,8 +2,8 @@ type t = { left : char list; head : char; right : char list }
 
 let make input =
   match String.to_seq input |> List.of_seq with
-  | [] -> Error "Input cannot be empty"
-  | x :: xs -> Ok { left = []; head = x; right = xs }
+  | [] -> invalid_arg "Tape.make: input must not be empty"
+  | x :: xs -> { left = []; head = x; right = xs }
 
 let read { head; _ } = head
 let write char tape = { tape with head = char }

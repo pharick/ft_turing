@@ -53,24 +53,18 @@ let run_machine spec_filename input =
     let ( let* ) = Result.bind in
     let* raw = Parser.load_spec spec_filename in
     let* spec = Spec.make_from_raw raw in
-    let* input = Spec.check_input spec input in
-    Ok (spec, input)
+    let* machine = Machine.make ~spec ~input in
+    Ok (spec, machine)
   in
   match result with
   | Error e ->
       prerr_endline ("load failed: " ^ e);
       exit 1
-  | Ok (spec, input) -> (
+  | Ok (spec, machine) -> (
       print_endline (Spec.show spec);
-      match Machine.make ~spec ~input with
-      | Error e ->
-          prerr_endline ("machine initialization failed: " ^ e);
-          exit 1
-      | Ok machine -> (
-          match Machine.run machine ~on_step with
-          | Machine.Halted m -> Printf.printf "HALTED: %s\n" (Machine.show m)
-          | Machine.Blocked m -> Printf.printf "BLOCKED: %s\n" (Machine.show m))
-      )
+      match Machine.run machine ~on_step with
+      | Machine.Halted m -> Printf.printf "HALTED: %s\n" (Machine.show m)
+      | Machine.Blocked m -> Printf.printf "BLOCKED: %s\n" (Machine.show m))
 
 let () =
   let args = { spec_filename = None; input = None } in

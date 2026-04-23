@@ -1,6 +1,6 @@
 type t
 
-val make : string -> (t, string) result
+val make : string -> t
 val read : t -> char
 val write : char -> t -> t
 val move_left : blank:char -> t -> t
