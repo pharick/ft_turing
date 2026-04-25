@@ -94,47 +94,65 @@ let test_extend_left_with_blank_then_write () =
 let test_to_string_basic () =
   let tape = make_tape "abc" in
   Alcotest.(check string)
-    "formatted tape" "[<a>bc]"
-    (Tape.to_string ~min_width:3 ~blank:'.' tape)
+    "formatted tape" "[.<a>b]..."
+    (Tape.to_string ~width:3 ~blank:'.' tape)
 
-let test_to_string_pads_to_min_width () =
+let test_to_string_pads_to_width () =
   let tape = make_tape "abc" in
   Alcotest.(check string)
-    "padded to min_width" "[<a>bc..]"
-    (Tape.to_string ~min_width:5 ~blank:'.' tape)
+    "padded left and right fit exactly" "[..<a>bc]"
+    (Tape.to_string ~width:5 ~blank:'.' tape)
 
-let test_to_string_no_padding_when_content_longer () =
+let test_to_string_overflow_right () =
   let tape = make_tape "abcdef" in
   Alcotest.(check string)
-    "no padding" "[<a>bcdef]"
-    (Tape.to_string ~min_width:1 ~blank:'.' tape)
+    "clipped right indicated with ..." "[<a>]..."
+    (Tape.to_string ~width:1 ~blank:'.' tape)
 
-let test_to_string_after_move_right () =
+let test_to_string_centers_head () =
   let tape = make_tape "abc" in
   let tape = Tape.move_right ~blank:'.' tape in
   Alcotest.(check string)
-    "head moved" "[a<b>c]"
-    (Tape.to_string ~min_width:3 ~blank:'.' tape)
+    "head centered" "[a<b>c]"
+    (Tape.to_string ~width:3 ~blank:'.' tape)
 
 let test_to_string_after_move_left_extends_with_blank () =
   let tape = make_tape "abc" in
   let tape = Tape.move_left ~blank:'.' tape in
   Alcotest.(check string)
-    "extended left with blank" "[<.>abc]"
-    (Tape.to_string ~min_width:4 ~blank:'.' tape)
+    "extended left with blank" "[.<.>ab]..."
+    (Tape.to_string ~width:4 ~blank:'.' tape)
 
 let test_to_string_after_move_right_past_end () =
   let tape = make_tape "a" in
   let tape = Tape.move_right ~blank:'.' tape in
   Alcotest.(check string)
-    "extended right with blank" "[a<.>]"
-    (Tape.to_string ~min_width:2 ~blank:'.' tape)
+    "left overflow indicated" "...[<.>.]"
+    (Tape.to_string ~width:2 ~blank:'.' tape)
 
 let test_to_string_uses_custom_blank_for_padding () =
   let tape = make_tape "a" in
   Alcotest.(check string)
-    "padding uses blank char" "[<a>###]"
-    (Tape.to_string ~min_width:4 ~blank:'#' tape)
+    "padding uses blank char" "[#<a>##]"
+    (Tape.to_string ~width:4 ~blank:'#' tape)
+
+let test_to_string_overflow_both_sides () =
+  let tape = make_tape "abcde" in
+  let tape = Tape.move_right ~blank:'.' tape in
+  let tape = Tape.move_right ~blank:'.' tape in
+  Alcotest.(check string)
+    "both sides clipped" "...[b<c>d]..."
+    (Tape.to_string ~width:3 ~blank:'.' tape)
+
+let test_to_string_no_overflow_for_blanks_only () =
+  let tape = make_tape "a" in
+  let tape = Tape.move_right ~blank:'.' tape in
+  let tape = Tape.move_right ~blank:'.' tape in
+  let tape = Tape.move_left ~blank:'.' tape in
+  let tape = Tape.move_left ~blank:'.' tape in
+  Alcotest.(check string)
+    "no overflow when clipped cells are blank" "[.<a>.]"
+    (Tape.to_string ~width:3 ~blank:'.' tape)
 
 let suite =
   ( "tape",
@@ -166,16 +184,20 @@ let suite =
       Alcotest.test_case "extend left with blank then write" `Quick
         test_extend_left_with_blank_then_write;
       Alcotest.test_case "to_string basic format" `Quick test_to_string_basic;
-      Alcotest.test_case "to_string pads to min_width" `Quick
-        test_to_string_pads_to_min_width;
-      Alcotest.test_case "to_string no padding when content longer" `Quick
-        test_to_string_no_padding_when_content_longer;
-      Alcotest.test_case "to_string after move_right" `Quick
-        test_to_string_after_move_right;
+      Alcotest.test_case "to_string pads to width" `Quick
+        test_to_string_pads_to_width;
+      Alcotest.test_case "to_string indicates right overflow" `Quick
+        test_to_string_overflow_right;
+      Alcotest.test_case "to_string centers head" `Quick
+        test_to_string_centers_head;
       Alcotest.test_case "to_string after move_left extends with blank" `Quick
         test_to_string_after_move_left_extends_with_blank;
       Alcotest.test_case "to_string after move_right past end" `Quick
         test_to_string_after_move_right_past_end;
       Alcotest.test_case "to_string uses custom blank for padding" `Quick
         test_to_string_uses_custom_blank_for_padding;
+      Alcotest.test_case "to_string indicates overflow on both sides" `Quick
+        test_to_string_overflow_both_sides;
+      Alcotest.test_case "to_string does not indicate overflow for blanks" `Quick
+        test_to_string_no_overflow_for_blanks_only;
     ] )

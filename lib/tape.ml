@@ -18,13 +18,33 @@ let move_right ~blank tape =
   | [] -> { tape with head = blank; left = tape.head :: tape.left }
   | x :: xs -> { left = tape.head :: tape.left; head = x; right = xs }
 
-let to_string ~min_width ~blank tape =
+let to_string ~width ~blank tape =
+  let rec take n list =
+    if n <= 0 then []
+    else match list with [] -> [] | x :: xs -> x :: take (n - 1) xs
+  in
+  let rec drop n list =
+    if n <= 0 then list
+    else match list with [] -> [] | _ :: xs -> drop (n - 1) xs
+  in
+  let has_non_blank = List.exists (fun c -> c <> blank) in
   let chars_to_string chars = chars |> List.to_seq |> String.of_seq in
-  let left_str = tape.left |> List.rev |> chars_to_string in
-  let right_str = tape.right |> chars_to_string in
+  let pad n = String.make (max 0 n) blank in
+  let left_count = max 0 ((width - 1) / 2) in
+  let right_count = max 0 (width - 1 - left_count) in
+  let left_visible = take left_count tape.left in
+  let right_visible = take right_count tape.right in
+  let left_str =
+    pad (left_count - List.length left_visible)
+    ^ (List.rev left_visible |> chars_to_string)
+  in
+  let right_str =
+    chars_to_string right_visible ^ pad (right_count - List.length right_visible)
+  in
   let head_str = String.make 1 tape.head in
   let content = Printf.sprintf "%s<%s>%s" left_str head_str right_str in
-  let padding =
-    String.make (max 0 (min_width + 2 - String.length content)) blank
+  let prefix = if has_non_blank (drop left_count tape.left) then "<" else " " in
+  let suffix =
+    if has_non_blank (drop right_count tape.right) then ">" else " "
   in
-  "[" ^ content ^ padding ^ "]"
+  prefix ^ "[" ^ content ^ "]" ^ suffix

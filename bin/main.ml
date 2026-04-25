@@ -44,7 +44,7 @@ let on_step machine transition =
   let tape = Machine.tape machine in
   let state = Machine.state machine in
   let read = Tape.read tape in
-  let tape_str = Tape.to_string ~min_width:20 ~blank:spec.blank tape in
+  let tape_str = Tape.to_string ~width:20 ~blank:spec.blank tape in
   Printf.printf "%s %s\n" tape_str
     (Spec.show_transition ~from_state:state ~read transition)
 
