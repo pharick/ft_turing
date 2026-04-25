@@ -4,14 +4,9 @@
 
 (generate_opam_files true)
 
-(source
- (github username/reponame))
-
-(authors "Artem Forkunov <artemgorkunov@gmail.com>")
+(authors "Artem Forkunov <artemforkunov@gmail.com>")
 
 (license MIT)
-
-(documentation https://url/to/documentation)
 
 (package
  (name ft_turing)

@@ -98,7 +98,7 @@ module Validator = struct
           (validate_state final states))
       finals
 
-  let convert_transition ~states ~alphabet (raw : Parser.Raw.transition) =
+  let convert_transition ~states ~alphabet (raw : Raw.transition) =
     let* read =
       Result_ext.with_error_context "read" (string_to_char raw.read)
     in
@@ -146,7 +146,7 @@ module Validator = struct
         else Ok (TransitionMap.add key tr acc))
       (Ok TransitionMap.empty) all_pairs
 
-  let make_from_raw (raw : Parser.Raw.spec) =
+  let make_from_raw (raw : Raw.spec) =
     let* alphabet = validate_alphabet raw.alphabet in
     let* blank = validate_blank raw.blank alphabet in
     let states = raw.states in
