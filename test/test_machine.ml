@@ -115,6 +115,18 @@ let test_run_transition_to_final_halts () =
       Alcotest.(check string) "reached HALT" "HALT" (Machine.state m')
   | Blocked _ -> Alcotest.fail "expected Halted"
 
+let test_make_input_char_not_in_alphabet () =
+  let spec = make_spec [] in
+  match Machine.make ~spec ~input:"0Z1" with
+  | Ok _ -> Alcotest.fail "expected Error for char not in alphabet"
+  | Error _ -> ()
+
+let test_make_input_contains_blank () =
+  let spec = make_spec [] in
+  match Machine.make ~spec ~input:"0.1" with
+  | Ok _ -> Alcotest.fail "expected Error for blank character in input"
+  | Error _ -> ()
+
 let suite =
   ( "machine",
     [
@@ -129,4 +141,8 @@ let suite =
       Alcotest.test_case "run move_left extends tape" `Quick test_run_move_left;
       Alcotest.test_case "run transition to final halts" `Quick
         test_run_transition_to_final_halts;
+      Alcotest.test_case "make rejects input with char not in alphabet" `Quick
+        test_make_input_char_not_in_alphabet;
+      Alcotest.test_case "make rejects input containing blank" `Quick
+        test_make_input_contains_blank;
     ] )

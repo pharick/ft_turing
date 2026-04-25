@@ -5,10 +5,10 @@ type anon_args = {
   mutable input : string option;
 }
 
-let usage_message = "usage: ft_turing [-h|--help] jsonfile input"
+let usage_line = "usage: ft_turing [-h|--help] jsonfile input"
 
-let help_message =
-  usage_message
+let usage_message =
+  usage_line
   ^ {|
 
 positional arguments:
@@ -23,20 +23,26 @@ let speclist =
     ( "-h",
       Arg.Unit
         (fun () ->
-          print_endline help_message;
+          print_endline usage_message;
           exit 0),
-      "Show this help message" );
+      " Show this help message and exit" );
     ( "--help",
       Arg.Unit
         (fun () ->
-          print_endline help_message;
+          print_endline usage_message;
           exit 0),
-      "Show this help message" );
+      " Show this help message and exit" );
+    ( "-help",
+      Arg.Unit
+        (fun () ->
+          print_endline usage_message;
+          exit 0),
+      " Show this help message and exit" );
   ]
 
 let print_usage_error_and_exit msg =
   prerr_endline ("Error: " ^ msg);
-  prerr_endline usage_message;
+  prerr_endline usage_line;
   exit 1
 
 let on_step machine transition =
@@ -74,7 +80,7 @@ let () =
     | _, None -> args.input <- Some arg
     | _ -> print_usage_error_and_exit "Too many arguments"
   in
-  Arg.parse speclist anon_fun usage_message;
+  Arg.parse speclist anon_fun usage_line;
   match (args.spec_filename, args.input) with
   | Some spec_filename, Some input -> run_machine spec_filename input
   | _ -> print_usage_error_and_exit "Missing required arguments"
