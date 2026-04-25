@@ -21,7 +21,9 @@ let string_field name assoc =
 
 let string_list_field name assoc =
   let* v = field name assoc in
-  Result_ext.with_error_context (Printf.sprintf "field %S" name) (as_string_list v)
+  Result_ext.with_error_context
+    (Printf.sprintf "field %S" name)
+    (as_string_list v)
 
 let parse_transition v =
   let* assoc = as_assoc v in
@@ -54,7 +56,8 @@ let parse_raw_spec v =
   let* finals = string_list_field "finals" assoc in
   let* transitions_v = field "transitions" assoc in
   let* transitions =
-    Result_ext.with_error_context "field \"transitions\"" (parse_transitions transitions_v)
+    Result_ext.with_error_context "field \"transitions\""
+      (parse_transitions transitions_v)
   in
   Ok Raw.{ name; alphabet; blank; states; initial; finals; transitions }
 

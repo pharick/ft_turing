@@ -198,6 +198,6 @@ let suite =
         test_to_string_uses_custom_blank_for_padding;
       Alcotest.test_case "to_string indicates overflow on both sides" `Quick
         test_to_string_overflow_both_sides;
-      Alcotest.test_case "to_string does not indicate overflow for blanks" `Quick
-        test_to_string_no_overflow_for_blanks_only;
+      Alcotest.test_case "to_string does not indicate overflow for blanks"
+        `Quick test_to_string_no_overflow_for_blanks_only;
     ] )
