@@ -94,46 +94,46 @@ let test_extend_left_with_blank_then_write () =
 let test_to_string_basic () =
   let tape = make_tape "abc" in
   Alcotest.(check string)
-    "formatted tape" "[.<a>b]..."
+    "formatted tape" " [.<a>b]>"
     (Tape.to_string ~width:3 ~blank:'.' tape)
 
 let test_to_string_pads_to_width () =
   let tape = make_tape "abc" in
   Alcotest.(check string)
-    "padded left and right fit exactly" "[..<a>bc]"
+    "padded left and right fit exactly" " [..<a>bc] "
     (Tape.to_string ~width:5 ~blank:'.' tape)
 
 let test_to_string_overflow_right () =
   let tape = make_tape "abcdef" in
   Alcotest.(check string)
-    "clipped right indicated with ..." "[<a>]..."
+    "clipped right indicated with >" " [<a>]>"
     (Tape.to_string ~width:1 ~blank:'.' tape)
 
 let test_to_string_centers_head () =
   let tape = make_tape "abc" in
   let tape = Tape.move_right ~blank:'.' tape in
   Alcotest.(check string)
-    "head centered" "[a<b>c]"
+    "head centered" " [a<b>c] "
     (Tape.to_string ~width:3 ~blank:'.' tape)
 
 let test_to_string_after_move_left_extends_with_blank () =
   let tape = make_tape "abc" in
   let tape = Tape.move_left ~blank:'.' tape in
   Alcotest.(check string)
-    "extended left with blank" "[.<.>ab]..."
+    "extended left with blank" " [.<.>ab]>"
     (Tape.to_string ~width:4 ~blank:'.' tape)
 
 let test_to_string_after_move_right_past_end () =
   let tape = make_tape "a" in
   let tape = Tape.move_right ~blank:'.' tape in
   Alcotest.(check string)
-    "left overflow indicated" "...[<.>.]"
+    "left overflow indicated" "<[<.>.] "
     (Tape.to_string ~width:2 ~blank:'.' tape)
 
 let test_to_string_uses_custom_blank_for_padding () =
   let tape = make_tape "a" in
   Alcotest.(check string)
-    "padding uses blank char" "[#<a>##]"
+    "padding uses blank char" " [#<a>##] "
     (Tape.to_string ~width:4 ~blank:'#' tape)
 
 let test_to_string_overflow_both_sides () =
@@ -141,7 +141,7 @@ let test_to_string_overflow_both_sides () =
   let tape = Tape.move_right ~blank:'.' tape in
   let tape = Tape.move_right ~blank:'.' tape in
   Alcotest.(check string)
-    "both sides clipped" "...[b<c>d]..."
+    "both sides clipped" "<[b<c>d]>"
     (Tape.to_string ~width:3 ~blank:'.' tape)
 
 let test_to_string_no_overflow_for_blanks_only () =
@@ -151,7 +151,7 @@ let test_to_string_no_overflow_for_blanks_only () =
   let tape = Tape.move_left ~blank:'.' tape in
   let tape = Tape.move_left ~blank:'.' tape in
   Alcotest.(check string)
-    "no overflow when clipped cells are blank" "[.<a>.]"
+    "no overflow when clipped cells are blank" " [.<a>.] "
     (Tape.to_string ~width:3 ~blank:'.' tape)
 
 let suite =
