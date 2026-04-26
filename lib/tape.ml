@@ -1,24 +1,26 @@
-type t = { left : char list; head : char; right : char list }
+type t = { blank : char; left : char list; head : char; right : char list }
 
 let make ~blank input =
   match String.to_seq input |> List.of_seq with
-  | [] -> { left = []; head = blank; right = [] }
-  | x :: xs -> { left = []; head = x; right = xs }
+  | [] -> { blank; left = []; head = blank; right = [] }
+  | x :: xs -> { blank; left = []; head = x; right = xs }
 
 let read { head; _ } = head
 let write char tape = { tape with head = char }
 
-let move_left ~blank tape =
+let move_left tape =
   match tape.left with
-  | [] -> { tape with head = blank; right = tape.head :: tape.right }
-  | x :: xs -> { left = xs; head = x; right = tape.head :: tape.right }
+  | [] -> { tape with head = tape.blank; right = tape.head :: tape.right }
+  | x :: xs ->
+      { tape with left = xs; head = x; right = tape.head :: tape.right }
 
-let move_right ~blank tape =
+let move_right tape =
   match tape.right with
-  | [] -> { tape with head = blank; left = tape.head :: tape.left }
-  | x :: xs -> { left = tape.head :: tape.left; head = x; right = xs }
+  | [] -> { tape with head = tape.blank; left = tape.head :: tape.left }
+  | x :: xs -> { tape with left = tape.head :: tape.left; head = x; right = xs }
 
-let to_string ~width ~blank tape =
+let to_string ~width tape =
+  let blank = tape.blank in
   let rec take n list =
     if n <= 0 then []
     else match list with [] -> [] | x :: xs -> x :: take (n - 1) xs

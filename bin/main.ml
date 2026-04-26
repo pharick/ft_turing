@@ -46,11 +46,10 @@ let print_usage_error_and_exit msg =
   exit 1
 
 let on_step machine transition =
-  let spec = Machine.spec machine in
   let tape = Machine.tape machine in
   let state = Machine.state machine in
   let read = Tape.read tape in
-  let tape_str = Tape.to_string ~width:20 ~blank:spec.blank tape in
+  let tape_str = Tape.to_string ~width:20 tape in
   Printf.printf "%s %s\n" tape_str
     (Spec.show_transition ~from_state:state ~read transition)
 

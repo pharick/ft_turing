@@ -83,7 +83,7 @@ let test_run_writes_correct_char () =
   match Machine.run m with
   | Halted m' ->
       let tape = Machine.tape m' in
-      let tape = Tape.move_left ~blank tape in
+      let tape = Tape.move_left tape in
       Alcotest.(check char) "wrote 'X'" 'X' (Tape.read tape)
   | Blocked _ -> Alcotest.fail "expected Halted"
 
