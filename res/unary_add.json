@@ -1,0 +1,21 @@
+{
+  "name": "unary_add",
+  "alphabet": ["1", ".", "+", "="],
+  "blank": ".",
+  "states": ["search+", "search=", "eraseone", "HALT"],
+  "initial": "search+",
+  "finals": ["HALT"],
+  "transitions": {
+    "search+": [
+      { "read": "1", "to_state": "search+", "write": "1", "action": "RIGHT" },
+      { "read": "+", "to_state": "search=", "write": "1", "action": "RIGHT" }
+    ],
+    "search=": [
+      { "read": "1", "to_state": "search=", "write": "1", "action": "RIGHT" },
+      { "read": "=", "to_state": "eraseone", "write": ".", "action": "LEFT" }
+    ],
+    "eraseone": [
+      { "read": "1", "to_state": "HALT", "write": ".", "action": "LEFT" }
+    ]
+  }
+}
