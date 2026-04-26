@@ -20,27 +20,15 @@ optional arguments:
 
 let divider_line = String.make 50 '*'
 
+let show_help_and_exit () =
+  print_endline usage_message;
+  exit 0
+
 let speclist =
-  [
-    ( "-h",
-      Arg.Unit
-        (fun () ->
-          print_endline usage_message;
-          exit 0),
-      " Show this help message and exit" );
-    ( "--help",
-      Arg.Unit
-        (fun () ->
-          print_endline usage_message;
-          exit 0),
-      " Show this help message and exit" );
-    ( "-help",
-      Arg.Unit
-        (fun () ->
-          print_endline usage_message;
-          exit 0),
-      " Show this help message and exit" );
-  ]
+  List.map
+    (fun flag ->
+      (flag, Arg.Unit show_help_and_exit, " Show this help message and exit"))
+    [ "-h"; "--help"; "-help" ]
 
 let print_usage_error_and_exit msg =
   prerr_endline ("Error: " ^ msg);
