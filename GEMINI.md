@@ -12,7 +12,7 @@
 
 **Architecture:**
 *   `bin/main.ml`: The entry point for the CLI application. It handles argument parsing, loads the machine specification, and drives the execution loop.
-*   `lib/`: Core library containing the simulation logic.
+    *   `lib/`: Core library containing the simulation logic.
     *   `machine.ml` / `machine.mli`: Core logic for Turing machine state transitions and execution.
     *   `tape.ml` / `tape.mli`: Implementation of the infinite tape and operations (read, write, move).
     *   `spec.ml` / `spec.mli`: Validated Turing machine specifications.
