@@ -59,7 +59,7 @@ install_opam: ## Install opam
 	fi
 
 init_env: install_opam ## Create environment .opam and switch _opam
-	@if [ -d ./.opam ] || [ -d ./_opam ]; then \
+	@if  [ -d ./.opam/default/ ] || [ -d ./_opam/ ]; then \
 		echo "Environment already exists. Skipping initialization."; \
 	else \
 		echo "Initializing new local opam environment..."; \
@@ -80,7 +80,6 @@ install_deps: init_env ## Install all required packages to a local switch _opam
 init: install_deps ## Install and setup everything required to run a project
 
 clean_env: ## Delete project environemnt .opam and _opam
-	@rm -rf .opam _opam shell.sh
-
+	@rm -rf .opam _opam
 
 .PHONY: all help byte native clean fclean re test format install_opam init_environment install_deps init clean_env

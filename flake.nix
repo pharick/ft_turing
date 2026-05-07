@@ -16,6 +16,8 @@
         buildInputs = [ 
             pkgs.gnumake 
             pkgs.libev 
+            pkgs.openssl
+            pkgs.unzip
           ];
         shellHook = ''
             # 1. Run make init
