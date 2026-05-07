@@ -13,11 +13,15 @@
       in
       {
         devShells.default = pkgs.mkShell {
+        buildInputs = [ 
+            pkgs.gnumake 
+            pkgs.libev 
+          ];
         shellHook = ''
             # 1. Run make init
             if [ -f Makefile ]; then
               echo "Running make init..."
-              make init >2 /dev/null
+              make init
             else
               echo "No Makefile found, skipping make init."
             fi
