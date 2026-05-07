@@ -6,12 +6,19 @@
 
 (authors "Artem Forkunov <artemforkunov@gmail.com>")
 
+(maintainers "Artem Forkunov <artemforkunov@gmail.com>")
+
+(homepage "https://github.com/pharick/ft_turing")
+
+(bug_reports "https://github.com/pharick/ft_turing/issues")
+
 (license MIT)
 
 (package
  (name ft_turing)
- (synopsis "A turning machine simulator")
- (description "A turning machine simulator written in OCaml. It allows you to define your own turning machines and run them to see how they work.")
+ (synopsis "A Turing machine simulator")
+ (description
+  "A Turing machine simulator written in OCaml. It allows you to define your own Turing machines and run them to see how they work.")
  (depends
   (alcotest :with-test)
   (ocaml-lsp-server :with-dev-setup)

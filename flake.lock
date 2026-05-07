@@ -1,22 +1,5 @@
 {
   "nodes": {
-    "dune-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1775064383,
-        "narHash": "sha256-dALnXY/9Hb5WbK4HnpvrMf6cBpNfCaM8YCLwUZr+qi0=",
-        "owner": "ocaml",
-        "repo": "dune",
-        "rev": "8aefc6cb021f4c276859c8c07386d1dfbc58cec8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ocaml",
-        "ref": "3.22.1",
-        "repo": "dune",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1777879355,
@@ -35,7 +18,6 @@
     },
     "root": {
       "inputs": {
-        "dune-src": "dune-src",
         "nixpkgs": "nixpkgs",
         "utils": "utils"
       }

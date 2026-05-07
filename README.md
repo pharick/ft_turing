@@ -1,0 +1,10 @@
+
+``` bash
+git clone https://github.com/pharick/ft_turing.git && cd ./ft_turing
+```
+
+``` bash
+make init # Init project environemnt, download all required dependencies; it will take 5 min
+source shell.sh # Enter project shell making avaliable required tools
+make help # Show makefile avaliable options
+```
