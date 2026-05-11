@@ -13,7 +13,7 @@ help: ## Display this help message
 NAME = ft_turing
 OPAMROOT := $(PWD)/.opam
 OPAM = $(shell if command -v opam > /dev/null; then echo "opam"; else echo "./.opam/opam"; fi)
-DUNE = $(OPAM) exec -- dune  
+DUNE = $(OPAM) exec -- dune
 
 all: byte native ## Build native and bytecode
 
@@ -49,7 +49,7 @@ install_opam: ## Install opam
 	else \
 		mkdir -p ./.opam; \
 		echo "OPAM not found or local binary broken. Downloading..."; \
-		curl -fsSL https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh > install.sh; \
+		curl -fsSL https://raw.githubusercontent.com/ocaml/opam/2.5/shell/install.sh > install.sh; \
 		chmod +x install.sh; \
 		./install.sh --download-only; \
 		mv opam-* ./.opam/opam; \
