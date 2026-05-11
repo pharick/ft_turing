@@ -79,7 +79,7 @@ install_deps: init_env ## Install all required packages to a local switch _opam
 
 init: install_deps ## Install and setup everything required to run a project
 
-clean_env: ## Delete project environemnt .opam and _opam
+clean_env: ## Delete project environment .opam and _opam
 	@rm -rf .opam _opam
 
 .PHONY: all help byte native clean fclean re test format install_opam init_environment install_deps init clean_env
