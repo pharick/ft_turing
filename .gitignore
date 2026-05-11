@@ -1,2 +1,11 @@
 _*/
 .claude/
+.agent/
+/.agent-shell/
+.opam
+_opam
+ft_turing
+ft_turing.bc
+shell.sh
+GEMINI.md
+ARCHITECTURE.md

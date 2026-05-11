@@ -1,4 +1,5 @@
 (executable
  (public_name ft_turing)
  (name main)
+ (modes exe byte)
  (libraries ft_turing))
