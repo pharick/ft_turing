@@ -1,0 +1,67 @@
+{
+  "name": "0n1n",
+  "alphabet": ["0", "1", "a", "b", "y", "n", "."],
+  "blank": ".",
+  "states": [
+    "scanright",
+    "match1",
+    "returnleft",
+    "writeN",
+    "restoreY",
+    "restoreN",
+    "endY",
+    "endN",
+    "HALT"
+  ],
+  "initial": "scanright",
+  "finals": ["HALT"],
+  "transitions": {
+    "scanright": [
+      { "read": "0", "to_state": "match1", "write": "a", "action": "RIGHT" },
+      { "read": "1", "to_state": "writeN", "write": "1", "action": "RIGHT" },
+      { "read": "a", "to_state": "scanright", "write": "a", "action": "RIGHT" },
+      { "read": "b", "to_state": "scanright", "write": "b", "action": "RIGHT" },
+      { "read": ".", "to_state": "restoreY", "write": ".", "action": "LEFT" }
+    ],
+    "match1": [
+      { "read": "0", "to_state": "match1", "write": "0", "action": "RIGHT" },
+      { "read": "b", "to_state": "match1", "write": "b", "action": "RIGHT" },
+      { "read": "1", "to_state": "returnleft", "write": "b", "action": "LEFT" },
+      { "read": ".", "to_state": "restoreN", "write": ".", "action": "LEFT" }
+    ],
+    "returnleft": [
+      { "read": "0", "to_state": "returnleft", "write": "0", "action": "LEFT" },
+      { "read": "b", "to_state": "returnleft", "write": "b", "action": "LEFT" },
+      { "read": "a", "to_state": "scanright", "write": "a", "action": "RIGHT" }
+    ],
+    "writeN": [
+      { "read": "0", "to_state": "writeN", "write": "0", "action": "RIGHT" },
+      { "read": "1", "to_state": "writeN", "write": "1", "action": "RIGHT" },
+      { "read": "a", "to_state": "writeN", "write": "a", "action": "RIGHT" },
+      { "read": "b", "to_state": "writeN", "write": "b", "action": "RIGHT" },
+      { "read": ".", "to_state": "restoreN", "write": ".", "action": "LEFT" }
+    ],
+    "restoreY": [
+      { "read": "a", "to_state": "restoreY", "write": "0", "action": "LEFT" },
+      { "read": "b", "to_state": "restoreY", "write": "1", "action": "LEFT" },
+      { "read": ".", "to_state": "endY", "write": ".", "action": "RIGHT" }
+    ],
+    "restoreN": [
+      { "read": "a", "to_state": "restoreN", "write": "0", "action": "LEFT" },
+      { "read": "b", "to_state": "restoreN", "write": "1", "action": "LEFT" },
+      { "read": "0", "to_state": "restoreN", "write": "0", "action": "LEFT" },
+      { "read": "1", "to_state": "restoreN", "write": "1", "action": "LEFT" },
+      { "read": ".", "to_state": "endN", "write": ".", "action": "RIGHT" }
+    ],
+    "endY": [
+      { "read": "0", "to_state": "endY", "write": "0", "action": "RIGHT" },
+      { "read": "1", "to_state": "endY", "write": "1", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": "y", "action": "RIGHT" }
+    ],
+    "endN": [
+      { "read": "0", "to_state": "endN", "write": "0", "action": "RIGHT" },
+      { "read": "1", "to_state": "endN", "write": "1", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": "n", "action": "RIGHT" }
+    ]
+  }
+}
