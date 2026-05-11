@@ -44,7 +44,7 @@ format: ## Format all files
 install_opam: ## Install opam
 	@if command -v opam > /dev/null; then \
 		echo "OPAM found in system PATH."; \
-		elif [ -f "./.opam/opam" ] && [ -x "./.opam/opam" ] && ./opam --version > /dev/null 2>&1; then \
+		elif [ -f "./.opam/opam" ] && [ -x "./.opam/opam" ] && ./.opam/opam --version > /dev/null 2>&1; then \
 		echo "OPAM binary already exists locally and is functional."; \
 	else \
 		mkdir -p ./.opam; \
