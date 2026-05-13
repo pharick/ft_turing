@@ -1,0 +1,3595 @@
+{
+  "name": "utm_unary_add",
+  "alphabet": [
+    "|",
+    "#",
+    "_",
+    ">",
+    "a",
+    "b",
+    "c",
+    "d",
+    "1",
+    ".",
+    "+",
+    "=",
+    "L",
+    "R",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "blank": "_",
+  "states": [
+    "find_input_start",
+    "mark_first",
+    "get_state/symbol:+",
+    "get_state/symbol:1",
+    "get_state/symbol:=",
+    "read_state/symbol:+",
+    "read_state/symbol:1",
+    "read_state/symbol:=",
+    "go_to_start/symbol:+/state:a",
+    "go_to_start/symbol:+/state:b",
+    "go_to_start/symbol:+/state:c",
+    "go_to_start/symbol:+/state:d",
+    "go_to_start/symbol:1/state:a",
+    "go_to_start/symbol:1/state:b",
+    "go_to_start/symbol:1/state:c",
+    "go_to_start/symbol:1/state:d",
+    "go_to_start/symbol:=/state:a",
+    "go_to_start/symbol:=/state:b",
+    "go_to_start/symbol:=/state:c",
+    "go_to_start/symbol:=/state:d",
+    "match_state/symbol:+/state:a",
+    "match_state/symbol:+/state:b",
+    "match_state/symbol:+/state:c",
+    "match_state/symbol:+/state:d",
+    "match_state/symbol:1/state:a",
+    "match_state/symbol:1/state:b",
+    "match_state/symbol:1/state:c",
+    "match_state/symbol:1/state:d",
+    "match_state/symbol:=/state:a",
+    "match_state/symbol:=/state:b",
+    "match_state/symbol:=/state:c",
+    "match_state/symbol:=/state:d",
+    "match_symbol/symbol:+/state:a",
+    "match_symbol/symbol:+/state:b",
+    "match_symbol/symbol:+/state:c",
+    "match_symbol/symbol:+/state:d",
+    "match_symbol/symbol:1/state:a",
+    "match_symbol/symbol:1/state:b",
+    "match_symbol/symbol:1/state:c",
+    "match_symbol/symbol:1/state:d",
+    "match_symbol/symbol:=/state:a",
+    "match_symbol/symbol:=/state:b",
+    "match_symbol/symbol:=/state:c",
+    "match_symbol/symbol:=/state:d",
+    "skip_transition/symbol:+/state:a",
+    "skip_transition/symbol:+/state:b",
+    "skip_transition/symbol:+/state:c",
+    "skip_transition/symbol:+/state:d",
+    "skip_transition/symbol:1/state:a",
+    "skip_transition/symbol:1/state:b",
+    "skip_transition/symbol:1/state:c",
+    "skip_transition/symbol:1/state:d",
+    "skip_transition/symbol:=/state:a",
+    "skip_transition/symbol:=/state:b",
+    "skip_transition/symbol:=/state:c",
+    "skip_transition/symbol:=/state:d",
+    "read_to",
+    "read_write/state:a",
+    "read_write/state:b",
+    "read_write/state:c",
+    "read_write/state:d",
+    "read_action/state:a/write:1",
+    "read_action/state:b/write:1",
+    "read_action/state:c/write:.",
+    "read_action/state:d/write:.",
+    "to_register/state:a/write:1/action:R",
+    "to_register/state:b/write:1/action:R",
+    "to_register/state:c/write:./action:L",
+    "to_register/state:d/write:./action:L",
+    "write_register/state:a/write:1/action:R",
+    "write_register/state:b/write:1/action:R",
+    "write_register/state:c/write:./action:L",
+    "write_register/state:d/write:./action:L",
+    "find_marker/state:a/write:1/action:R",
+    "find_marker/state:b/write:1/action:R",
+    "find_marker/state:c/write:./action:L",
+    "find_marker/state:d/write:./action:L",
+    "mark_new/state:a/action:R",
+    "mark_new/state:b/action:R",
+    "mark_new/state:c/action:L",
+    "mark_new/state:d/action:L",
+    "HALT"
+  ],
+  "initial": "find_input_start",
+  "finals": [
+    "HALT"
+  ],
+  "transitions": {
+    "find_input_start": [
+      {
+        "read": "|",
+        "to_state": "find_input_start",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "#",
+        "to_state": "find_input_start",
+        "write": "#",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "find_input_start",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "find_input_start",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "find_input_start",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "find_input_start",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "find_input_start",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "find_input_start",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "find_input_start",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "find_input_start",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "find_input_start",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "find_input_start",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": ">",
+        "to_state": "mark_first",
+        "write": ".",
+        "action": "RIGHT"
+      }
+    ],
+    "mark_first": [
+      {
+        "read": "1",
+        "to_state": "get_state/symbol:1",
+        "write": "A",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "get_state/symbol:+",
+        "write": "C",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "get_state/symbol:=",
+        "write": "D",
+        "action": "LEFT"
+      }
+    ],
+    "get_state/symbol:+": [
+      {
+        "read": "1",
+        "to_state": "get_state/symbol:+",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "get_state/symbol:+",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "get_state/symbol:+",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "get_state/symbol:+",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "#",
+        "to_state": "read_state/symbol:+",
+        "write": "#",
+        "action": "LEFT"
+      }
+    ],
+    "get_state/symbol:1": [
+      {
+        "read": "1",
+        "to_state": "get_state/symbol:1",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "get_state/symbol:1",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "get_state/symbol:1",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "get_state/symbol:1",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "#",
+        "to_state": "read_state/symbol:1",
+        "write": "#",
+        "action": "LEFT"
+      }
+    ],
+    "get_state/symbol:=": [
+      {
+        "read": "1",
+        "to_state": "get_state/symbol:=",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "get_state/symbol:=",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "get_state/symbol:=",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "get_state/symbol:=",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "#",
+        "to_state": "read_state/symbol:=",
+        "write": "#",
+        "action": "LEFT"
+      }
+    ],
+    "read_state/symbol:+": [
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "d",
+        "action": "LEFT"
+      }
+    ],
+    "read_state/symbol:1": [
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "d",
+        "action": "LEFT"
+      }
+    ],
+    "read_state/symbol:=": [
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "d",
+        "action": "LEFT"
+      }
+    ],
+    "go_to_start/symbol:+/state:a": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:+/state:a",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:+/state:a",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:+/state:b": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:+/state:b",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:+/state:b",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:+/state:c": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:+/state:c",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:+/state:c",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:+/state:d": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:+/state:d",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:+/state:d",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:1/state:a": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:1/state:a",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:1/state:a",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:1/state:b": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:1/state:b",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:1/state:b",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:1/state:c": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:1/state:c",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:1/state:c",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:1/state:d": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:1/state:d",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:1/state:d",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:=/state:a": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:=/state:a",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:=/state:a",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:=/state:b": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:=/state:b",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:=/state:b",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:=/state:c": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:=/state:c",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:=/state:c",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "go_to_start/symbol:=/state:d": [
+      {
+        "read": "|",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "|",
+        "action": "LEFT"
+      },
+      {
+        "read": "a",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "c",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "c",
+        "action": "LEFT"
+      },
+      {
+        "read": "d",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "d",
+        "action": "LEFT"
+      },
+      {
+        "read": "1",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "L",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "L",
+        "action": "LEFT"
+      },
+      {
+        "read": "R",
+        "to_state": "go_to_start/symbol:=/state:d",
+        "write": "R",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "match_state/symbol:=/state:d",
+        "write": "_",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:+/state:a": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:+/state:a",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "match_symbol/symbol:+/state:a",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:+/state:b": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:+/state:b",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "match_symbol/symbol:+/state:b",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:+/state:c": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:+/state:c",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "match_symbol/symbol:+/state:c",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:+/state:d": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:+/state:d",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "match_symbol/symbol:+/state:d",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:1/state:a": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:1/state:a",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "match_symbol/symbol:1/state:a",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:1/state:b": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:1/state:b",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "match_symbol/symbol:1/state:b",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:1/state:c": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:1/state:c",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "match_symbol/symbol:1/state:c",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:1/state:d": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:1/state:d",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "match_symbol/symbol:1/state:d",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:=/state:a": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:=/state:a",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "match_symbol/symbol:=/state:a",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:=/state:b": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:=/state:b",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "match_symbol/symbol:=/state:b",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:=/state:c": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:=/state:c",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "match_symbol/symbol:=/state:c",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_state/symbol:=/state:d": [
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:=/state:d",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "match_symbol/symbol:=/state:d",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:+/state:a": [
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "read_to",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:+/state:b": [
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "read_to",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:+/state:c": [
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "read_to",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:+/state:d": [
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "read_to",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:1/state:a": [
+      {
+        "read": "1",
+        "to_state": "read_to",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:1/state:b": [
+      {
+        "read": "1",
+        "to_state": "read_to",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:1/state:c": [
+      {
+        "read": "1",
+        "to_state": "read_to",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:1/state:d": [
+      {
+        "read": "1",
+        "to_state": "read_to",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:=/state:a": [
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "read_to",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:=/state:b": [
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "read_to",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:=/state:c": [
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "read_to",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "match_symbol/symbol:=/state:d": [
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "read_to",
+        "write": "=",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:+/state:a": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:+/state:a",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:+/state:a",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:+/state:b": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:+/state:b",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:+/state:b",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:+/state:c": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:+/state:c",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:+/state:c",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:+/state:d": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:+/state:d",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:+/state:d",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:1/state:a": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:1/state:a",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:1/state:a",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:1/state:b": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:1/state:b",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:1/state:b",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:1/state:c": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:1/state:c",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:1/state:c",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:1/state:d": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:1/state:d",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:1/state:d",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:=/state:a": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:=/state:a",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:=/state:a",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:=/state:b": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:=/state:b",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:=/state:b",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:=/state:c": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:=/state:c",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:=/state:c",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "skip_transition/symbol:=/state:d": [
+      {
+        "read": "a",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "skip_transition/symbol:=/state:d",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "|",
+        "to_state": "match_state/symbol:=/state:d",
+        "write": "|",
+        "action": "RIGHT"
+      }
+    ],
+    "read_to": [
+      {
+        "read": "a",
+        "to_state": "read_write/state:a",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "read_write/state:b",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "read_write/state:c",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "read_write/state:d",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "read_write/state:a": [
+      {
+        "read": "1",
+        "to_state": "read_action/state:a/write:1",
+        "write": "1",
+        "action": "RIGHT"
+      }
+    ],
+    "read_write/state:b": [
+      {
+        "read": "1",
+        "to_state": "read_action/state:b/write:1",
+        "write": "1",
+        "action": "RIGHT"
+      }
+    ],
+    "read_write/state:c": [
+      {
+        "read": ".",
+        "to_state": "read_action/state:c/write:.",
+        "write": ".",
+        "action": "RIGHT"
+      }
+    ],
+    "read_write/state:d": [
+      {
+        "read": ".",
+        "to_state": "read_action/state:d/write:.",
+        "write": ".",
+        "action": "RIGHT"
+      }
+    ],
+    "read_action/state:a/write:1": [
+      {
+        "read": "R",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "R",
+        "action": "RIGHT"
+      }
+    ],
+    "read_action/state:b/write:1": [
+      {
+        "read": "R",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "R",
+        "action": "RIGHT"
+      }
+    ],
+    "read_action/state:c/write:.": [
+      {
+        "read": "L",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "L",
+        "action": "RIGHT"
+      }
+    ],
+    "read_action/state:d/write:.": [
+      {
+        "read": "L",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "L",
+        "action": "RIGHT"
+      }
+    ],
+    "to_register/state:a/write:1/action:R": [
+      {
+        "read": "|",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "to_register/state:a/write:1/action:R",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "#",
+        "to_state": "write_register/state:a/write:1/action:R",
+        "write": "#",
+        "action": "LEFT"
+      }
+    ],
+    "to_register/state:b/write:1/action:R": [
+      {
+        "read": "|",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "to_register/state:b/write:1/action:R",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "#",
+        "to_state": "write_register/state:b/write:1/action:R",
+        "write": "#",
+        "action": "LEFT"
+      }
+    ],
+    "to_register/state:c/write:./action:L": [
+      {
+        "read": "|",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "to_register/state:c/write:./action:L",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "#",
+        "to_state": "write_register/state:c/write:./action:L",
+        "write": "#",
+        "action": "LEFT"
+      }
+    ],
+    "to_register/state:d/write:./action:L": [
+      {
+        "read": "|",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "|",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "L",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "L",
+        "action": "RIGHT"
+      },
+      {
+        "read": "R",
+        "to_state": "to_register/state:d/write:./action:L",
+        "write": "R",
+        "action": "RIGHT"
+      },
+      {
+        "read": "#",
+        "to_state": "write_register/state:d/write:./action:L",
+        "write": "#",
+        "action": "LEFT"
+      }
+    ],
+    "write_register/state:a/write:1/action:R": [
+      {
+        "read": "a",
+        "to_state": "find_marker/state:a/write:1/action:R",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "find_marker/state:a/write:1/action:R",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "find_marker/state:a/write:1/action:R",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "find_marker/state:a/write:1/action:R",
+        "write": "a",
+        "action": "RIGHT"
+      }
+    ],
+    "write_register/state:b/write:1/action:R": [
+      {
+        "read": "a",
+        "to_state": "find_marker/state:b/write:1/action:R",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "find_marker/state:b/write:1/action:R",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "find_marker/state:b/write:1/action:R",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "find_marker/state:b/write:1/action:R",
+        "write": "b",
+        "action": "RIGHT"
+      }
+    ],
+    "write_register/state:c/write:./action:L": [
+      {
+        "read": "a",
+        "to_state": "find_marker/state:c/write:./action:L",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "find_marker/state:c/write:./action:L",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "find_marker/state:c/write:./action:L",
+        "write": "c",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "find_marker/state:c/write:./action:L",
+        "write": "c",
+        "action": "RIGHT"
+      }
+    ],
+    "write_register/state:d/write:./action:L": [
+      {
+        "read": "a",
+        "to_state": "find_marker/state:d/write:./action:L",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "find_marker/state:d/write:./action:L",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "c",
+        "to_state": "find_marker/state:d/write:./action:L",
+        "write": "d",
+        "action": "RIGHT"
+      },
+      {
+        "read": "d",
+        "to_state": "find_marker/state:d/write:./action:L",
+        "write": "d",
+        "action": "RIGHT"
+      }
+    ],
+    "find_marker/state:a/write:1/action:R": [
+      {
+        "read": "#",
+        "to_state": "find_marker/state:a/write:1/action:R",
+        "write": "#",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "find_marker/state:a/write:1/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "find_marker/state:a/write:1/action:R",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "find_marker/state:a/write:1/action:R",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "find_marker/state:a/write:1/action:R",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "A",
+        "to_state": "mark_new/state:a/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": "B",
+        "to_state": "mark_new/state:a/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": "C",
+        "to_state": "mark_new/state:a/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": "D",
+        "to_state": "mark_new/state:a/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      }
+    ],
+    "find_marker/state:b/write:1/action:R": [
+      {
+        "read": "#",
+        "to_state": "find_marker/state:b/write:1/action:R",
+        "write": "#",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "find_marker/state:b/write:1/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "find_marker/state:b/write:1/action:R",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "find_marker/state:b/write:1/action:R",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "find_marker/state:b/write:1/action:R",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "A",
+        "to_state": "mark_new/state:b/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": "B",
+        "to_state": "mark_new/state:b/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": "C",
+        "to_state": "mark_new/state:b/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": "D",
+        "to_state": "mark_new/state:b/action:R",
+        "write": "1",
+        "action": "RIGHT"
+      }
+    ],
+    "find_marker/state:c/write:./action:L": [
+      {
+        "read": "#",
+        "to_state": "find_marker/state:c/write:./action:L",
+        "write": "#",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "find_marker/state:c/write:./action:L",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "find_marker/state:c/write:./action:L",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "find_marker/state:c/write:./action:L",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "find_marker/state:c/write:./action:L",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "A",
+        "to_state": "mark_new/state:c/action:L",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "B",
+        "to_state": "mark_new/state:c/action:L",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "C",
+        "to_state": "mark_new/state:c/action:L",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "D",
+        "to_state": "mark_new/state:c/action:L",
+        "write": ".",
+        "action": "LEFT"
+      }
+    ],
+    "find_marker/state:d/write:./action:L": [
+      {
+        "read": "#",
+        "to_state": "find_marker/state:d/write:./action:L",
+        "write": "#",
+        "action": "RIGHT"
+      },
+      {
+        "read": "1",
+        "to_state": "find_marker/state:d/write:./action:L",
+        "write": "1",
+        "action": "RIGHT"
+      },
+      {
+        "read": ".",
+        "to_state": "find_marker/state:d/write:./action:L",
+        "write": ".",
+        "action": "RIGHT"
+      },
+      {
+        "read": "+",
+        "to_state": "find_marker/state:d/write:./action:L",
+        "write": "+",
+        "action": "RIGHT"
+      },
+      {
+        "read": "=",
+        "to_state": "find_marker/state:d/write:./action:L",
+        "write": "=",
+        "action": "RIGHT"
+      },
+      {
+        "read": "A",
+        "to_state": "mark_new/state:d/action:L",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "B",
+        "to_state": "mark_new/state:d/action:L",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "C",
+        "to_state": "mark_new/state:d/action:L",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "D",
+        "to_state": "mark_new/state:d/action:L",
+        "write": ".",
+        "action": "LEFT"
+      }
+    ],
+    "mark_new/state:a/action:R": [
+      {
+        "read": "1",
+        "to_state": "get_state/symbol:1",
+        "write": "A",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "get_state/symbol:+",
+        "write": "C",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "get_state/symbol:=",
+        "write": "D",
+        "action": "LEFT"
+      }
+    ],
+    "mark_new/state:b/action:R": [
+      {
+        "read": "1",
+        "to_state": "get_state/symbol:1",
+        "write": "A",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "get_state/symbol:+",
+        "write": "C",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "get_state/symbol:=",
+        "write": "D",
+        "action": "LEFT"
+      }
+    ],
+    "mark_new/state:c/action:L": [
+      {
+        "read": "1",
+        "to_state": "get_state/symbol:1",
+        "write": "A",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "get_state/symbol:+",
+        "write": "C",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "get_state/symbol:=",
+        "write": "D",
+        "action": "LEFT"
+      }
+    ],
+    "mark_new/state:d/action:L": [
+      {
+        "read": "1",
+        "to_state": "HALT",
+        "write": "1",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "HALT",
+        "write": ".",
+        "action": "LEFT"
+      },
+      {
+        "read": "+",
+        "to_state": "HALT",
+        "write": "+",
+        "action": "LEFT"
+      },
+      {
+        "read": "=",
+        "to_state": "HALT",
+        "write": "=",
+        "action": "LEFT"
+      },
+      {
+        "read": "_",
+        "to_state": "HALT",
+        "write": ".",
+        "action": "LEFT"
+      }
+    ],
+    "HALT": []
+  }
+}
