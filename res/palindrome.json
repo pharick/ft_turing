@@ -19,65 +19,205 @@
   "finals": ["HALT"],
   "transitions": {
     "start": [
-      { "read": "a", "to_state": "seek_right_a", "write": "A", "action": "RIGHT" },
-      { "read": "b", "to_state": "seek_right_b", "write": "B", "action": "RIGHT" },
-      { "read": "A", "to_state": "walk_left_y",  "write": "A", "action": "LEFT"  },
-      { "read": "B", "to_state": "walk_left_y",  "write": "B", "action": "LEFT"  },
-      { "read": ".", "to_state": "HALT",         "write": "y", "action": "RIGHT" }
+      {
+        "read": "a",
+        "to_state": "seek_right_a",
+        "write": "A",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "seek_right_b",
+        "write": "B",
+        "action": "RIGHT"
+      },
+      {
+        "read": "A",
+        "to_state": "walk_left_y",
+        "write": "A",
+        "action": "LEFT"
+      },
+      {
+        "read": "B",
+        "to_state": "walk_left_y",
+        "write": "B",
+        "action": "LEFT"
+      },
+      { "read": ".", "to_state": "HALT", "write": "y", "action": "RIGHT" }
     ],
     "seek_right_a": [
-      { "read": "a", "to_state": "seek_right_a", "write": "a", "action": "RIGHT" },
-      { "read": "b", "to_state": "seek_right_a", "write": "b", "action": "RIGHT" },
-      { "read": "A", "to_state": "check_a",      "write": "A", "action": "LEFT"  },
-      { "read": "B", "to_state": "check_a",      "write": "B", "action": "LEFT"  },
-      { "read": ".", "to_state": "check_a",      "write": ".", "action": "LEFT"  }
+      {
+        "read": "a",
+        "to_state": "seek_right_a",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "seek_right_a",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      { "read": "A", "to_state": "check_a", "write": "A", "action": "LEFT" },
+      { "read": "B", "to_state": "check_a", "write": "B", "action": "LEFT" },
+      { "read": ".", "to_state": "check_a", "write": ".", "action": "LEFT" }
     ],
     "seek_right_b": [
-      { "read": "a", "to_state": "seek_right_b", "write": "a", "action": "RIGHT" },
-      { "read": "b", "to_state": "seek_right_b", "write": "b", "action": "RIGHT" },
-      { "read": "A", "to_state": "check_b",      "write": "A", "action": "LEFT"  },
-      { "read": "B", "to_state": "check_b",      "write": "B", "action": "LEFT"  },
-      { "read": ".", "to_state": "check_b",      "write": ".", "action": "LEFT"  }
+      {
+        "read": "a",
+        "to_state": "seek_right_b",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "seek_right_b",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      { "read": "A", "to_state": "check_b", "write": "A", "action": "LEFT" },
+      { "read": "B", "to_state": "check_b", "write": "B", "action": "LEFT" },
+      { "read": ".", "to_state": "check_b", "write": ".", "action": "LEFT" }
     ],
     "check_a": [
-      { "read": "a", "to_state": "back_to_left", "write": "A", "action": "LEFT"  },
-      { "read": "b", "to_state": "walk_left_n",  "write": "b", "action": "LEFT"  },
-      { "read": "A", "to_state": "walk_left_y",  "write": "A", "action": "LEFT"  }
+      {
+        "read": "a",
+        "to_state": "back_to_left",
+        "write": "A",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "walk_left_n",
+        "write": "b",
+        "action": "LEFT"
+      },
+      { "read": "A", "to_state": "walk_left_y", "write": "A", "action": "LEFT" }
     ],
     "check_b": [
-      { "read": "a", "to_state": "walk_left_n",  "write": "a", "action": "LEFT"  },
-      { "read": "b", "to_state": "back_to_left", "write": "B", "action": "LEFT"  },
-      { "read": "B", "to_state": "walk_left_y",  "write": "B", "action": "LEFT"  }
+      {
+        "read": "a",
+        "to_state": "walk_left_n",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "back_to_left",
+        "write": "B",
+        "action": "LEFT"
+      },
+      { "read": "B", "to_state": "walk_left_y", "write": "B", "action": "LEFT" }
     ],
     "back_to_left": [
-      { "read": "a", "to_state": "back_to_left", "write": "a", "action": "LEFT"  },
-      { "read": "b", "to_state": "back_to_left", "write": "b", "action": "LEFT"  },
-      { "read": "A", "to_state": "start",        "write": "A", "action": "RIGHT" },
-      { "read": "B", "to_state": "start",        "write": "B", "action": "RIGHT" }
+      {
+        "read": "a",
+        "to_state": "back_to_left",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "back_to_left",
+        "write": "b",
+        "action": "LEFT"
+      },
+      { "read": "A", "to_state": "start", "write": "A", "action": "RIGHT" },
+      { "read": "B", "to_state": "start", "write": "B", "action": "RIGHT" }
     ],
     "walk_left_y": [
-      { "read": "A", "to_state": "walk_left_y",    "write": "A", "action": "LEFT"  },
-      { "read": "B", "to_state": "walk_left_y",    "write": "B", "action": "LEFT"  },
-      { "read": ".", "to_state": "restore_then_y", "write": ".", "action": "RIGHT" }
+      {
+        "read": "A",
+        "to_state": "walk_left_y",
+        "write": "A",
+        "action": "LEFT"
+      },
+      {
+        "read": "B",
+        "to_state": "walk_left_y",
+        "write": "B",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "restore_then_y",
+        "write": ".",
+        "action": "RIGHT"
+      }
     ],
     "walk_left_n": [
-      { "read": "a", "to_state": "walk_left_n",    "write": "a", "action": "LEFT"  },
-      { "read": "b", "to_state": "walk_left_n",    "write": "b", "action": "LEFT"  },
-      { "read": "A", "to_state": "walk_left_n",    "write": "A", "action": "LEFT"  },
-      { "read": "B", "to_state": "walk_left_n",    "write": "B", "action": "LEFT"  },
-      { "read": ".", "to_state": "restore_then_n", "write": ".", "action": "RIGHT" }
+      {
+        "read": "a",
+        "to_state": "walk_left_n",
+        "write": "a",
+        "action": "LEFT"
+      },
+      {
+        "read": "b",
+        "to_state": "walk_left_n",
+        "write": "b",
+        "action": "LEFT"
+      },
+      {
+        "read": "A",
+        "to_state": "walk_left_n",
+        "write": "A",
+        "action": "LEFT"
+      },
+      {
+        "read": "B",
+        "to_state": "walk_left_n",
+        "write": "B",
+        "action": "LEFT"
+      },
+      {
+        "read": ".",
+        "to_state": "restore_then_n",
+        "write": ".",
+        "action": "RIGHT"
+      }
     ],
     "restore_then_y": [
-      { "read": "A", "to_state": "restore_then_y", "write": "a", "action": "RIGHT" },
-      { "read": "B", "to_state": "restore_then_y", "write": "b", "action": "RIGHT" },
-      { "read": ".", "to_state": "HALT",           "write": "y", "action": "RIGHT" }
+      {
+        "read": "A",
+        "to_state": "restore_then_y",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "B",
+        "to_state": "restore_then_y",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      { "read": ".", "to_state": "HALT", "write": "y", "action": "RIGHT" }
     ],
     "restore_then_n": [
-      { "read": "A", "to_state": "restore_then_n", "write": "a", "action": "RIGHT" },
-      { "read": "B", "to_state": "restore_then_n", "write": "b", "action": "RIGHT" },
-      { "read": "a", "to_state": "restore_then_n", "write": "a", "action": "RIGHT" },
-      { "read": "b", "to_state": "restore_then_n", "write": "b", "action": "RIGHT" },
-      { "read": ".", "to_state": "HALT",           "write": "n", "action": "RIGHT" }
+      {
+        "read": "A",
+        "to_state": "restore_then_n",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "B",
+        "to_state": "restore_then_n",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      {
+        "read": "a",
+        "to_state": "restore_then_n",
+        "write": "a",
+        "action": "RIGHT"
+      },
+      {
+        "read": "b",
+        "to_state": "restore_then_n",
+        "write": "b",
+        "action": "RIGHT"
+      },
+      { "read": ".", "to_state": "HALT", "write": "n", "action": "RIGHT" }
     ]
   }
 }

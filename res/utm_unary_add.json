@@ -106,9 +106,7 @@
     "HALT"
   ],
   "initial": "find_input_start",
-  "finals": [
-    "HALT"
-  ],
+  "finals": ["HALT"],
   "transitions": {
     "find_input_start": [
       {

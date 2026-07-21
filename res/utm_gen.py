@@ -123,11 +123,7 @@ def build_utm(spec):
     table_chars = [PIPE] + sim_states + sim_alpha + ACTION_CHARS
 
     alphabet = (
-        [PIPE, HASH, BLANK, START]
-        + sim_states
-        + sim_alpha
-        + ACTION_CHARS
-        + markers
+        [PIPE, HASH, BLANK, START] + sim_states + sim_alpha + ACTION_CHARS + markers
     )
 
     states = []
@@ -409,9 +405,7 @@ def main():
     )
 
     if args.input is not None:
-        tape = encode_input(
-            spec, state_map, enc_trans, init_char, args.input
-        )
+        tape = encode_input(spec, state_map, enc_trans, init_char, args.input)
         print(tape)
 
 
